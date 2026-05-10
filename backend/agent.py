@@ -4,7 +4,6 @@ A fresh agent instance is built per /chat request. This is cheap (it's just
 wiring) and keeps the codebase free of long-lived shared state.
 """
 from __future__ import annotations
-import sys
 from typing import Any
 
 from langchain.agents import create_agent
@@ -13,7 +12,7 @@ from langchain_openai import ChatOpenAI
 
 from settings import get_settings
 from tools.sql_tool import sql_query as _sql_query
-from tools.mongo_tool import mongo_query as _mongo_query, ALLOWED_COLLECTIONS
+from tools.mongo_tool import mongo_query as _mongo_query
 from tools.rag_tool import handbook_search as _handbook_search
 
 
@@ -41,13 +40,6 @@ Rules:
    or use a different tool.
 5. Be concise. The user wants the answer, not a transcript of your reasoning.
 """
-
-
-def _get_module():
-    """Return this module object; allows patching module-level names to propagate
-    into tool execution at invocation time rather than definition time.
-    """
-    return sys.modules[__name__]
 
 
 @tool

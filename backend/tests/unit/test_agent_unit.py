@@ -46,7 +46,7 @@ def _stubbed_llm() -> _ToolAwareFakeChatModel:
 
 def test_build_agent_invokes_tool_and_returns_answer():
     with patch("agent._build_chat_model", return_value=_stubbed_llm()), \
-         patch("agent.sql_query", return_value=[{"?column?": 1}]):
+         patch("agent._sql_query", return_value=[{"?column?": 1}]):
         agent = build_agent()
         result = agent.invoke({"messages": [("user", "Test")]})
     final = result["messages"][-1]
