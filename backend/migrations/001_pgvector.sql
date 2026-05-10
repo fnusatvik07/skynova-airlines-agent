@@ -4,12 +4,17 @@ create extension if not exists vector;
 -- 2. Documents table (LangChain SupabaseVectorStore convention)
 create table if not exists documents (
   id          bigserial primary key,
-  content     text,
+  content     text          not null,
   metadata    jsonb,
-  embedding   vector(1536)
+  embedding   vector(1536)  not null
 );
 
 -- 3. Cosine similarity match function
+-- match_documents runs with caller's privileges (security invoker, plpgsql
+-- default). The agent backend calls it via psycopg3 as the `postgres` role,
+-- which bypasses RLS. If you ever expose this RPC over PostgREST under the
+-- anon or authenticated role, the inner SELECT will be blocked by RLS and
+-- the function will return zero rows silently.
 create or replace function match_documents (
   query_embedding vector(1536),
   match_count     int    default 4,
