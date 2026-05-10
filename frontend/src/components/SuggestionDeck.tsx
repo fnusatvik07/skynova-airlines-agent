@@ -50,7 +50,7 @@ export function SuggestionDeck({ onPick }: Props) {
           <button
             key={i}
             onClick={() => onPick(s.question)}
-            className="group text-left bg-[#FAF6E9] hover:bg-[#FFFFFF] border border-[#DDD3B8] hover:border-[#C8623F] rounded-[14px] p-6 transition-all duration-300"
+            className="group flex flex-col text-left bg-[#FAF6E9] hover:bg-[#FFFFFF] border border-[#DDD3B8] hover:border-[#C8623F] rounded-[14px] p-6 transition-all duration-300 min-h-[200px]"
             style={{
               animation: "var(--animate-rise)",
               animationDelay: `${i * 70}ms`,
@@ -58,29 +58,30 @@ export function SuggestionDeck({ onPick }: Props) {
               opacity: 0,
             }}
           >
-            <div className="flex items-start justify-between gap-4 mb-5">
+            <div className="flex items-start justify-between gap-4 mb-6">
               <div className="flex flex-wrap gap-1.5">
                 {s.tools.map((t) => (
                   <span
                     key={t}
-                    className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#1F3D3A] bg-[#A7BFB9]/30 rounded px-2 py-0.5"
+                    className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#1F3D3A] bg-[#A7BFB9]/30 rounded px-2 py-0.5 leading-[1.6]"
                   >
                     {t}
                   </span>
                 ))}
               </div>
               <ArrowUpRight
-                className="w-4 h-4 text-[#8B847A] group-hover:text-[#C8623F] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"
+                className="w-4 h-4 mt-0.5 flex-shrink-0 text-[#8B847A] group-hover:text-[#C8623F] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all"
                 strokeWidth={2}
               />
             </div>
             <p
-              className="text-[#1B1814] leading-snug"
+              className="text-[#1B1814] flex-1"
               style={{
                 fontFamily: '"Fraunces", Georgia, serif',
-                fontSize: "1.1rem",
+                fontSize: "1.05rem",
                 fontWeight: 400,
                 letterSpacing: "-0.015em",
+                lineHeight: 1.45,
               }}
             >
               "{s.question}"

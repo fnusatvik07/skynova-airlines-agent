@@ -26,11 +26,13 @@ export function Chat(props: Props) {
         onNewConversation={props.onNewConversation}
         onPickSuggestion={props.onPickSuggestion}
         onBackToLanding={props.onBackToLanding}
-        showToolCalls={props.showToolCalls}
-        onToggleToolCalls={props.onToggleToolCalls}
       />
       <main className="flex-1 flex flex-col min-w-0">
-        <ChatTopBar messageCount={props.messages.length} />
+        <ChatTopBar
+          messageCount={props.messages.length}
+          showToolCalls={props.showToolCalls}
+          onToggleToolCalls={props.onToggleToolCalls}
+        />
         {empty ? (
           <EmptyChat />
         ) : (

@@ -6,19 +6,15 @@ type Props = {
   onNewConversation: () => void;
   onPickSuggestion: (q: string) => void;
   onBackToLanding: () => void;
-  showToolCalls: boolean;
-  onToggleToolCalls: (next: boolean) => void;
 };
 
 export function Sidebar({
   onNewConversation,
   onPickSuggestion,
   onBackToLanding,
-  showToolCalls,
-  onToggleToolCalls,
 }: Props) {
   return (
-    <aside className="hidden md:flex flex-col h-full w-[290px] bg-[#EFE9D8] border-r border-[#DDD3B8] py-5 px-4 gap-5">
+    <aside className="hidden md:flex flex-col h-full w-[290px] flex-shrink-0 bg-[#EFE9D8] border-r border-[#DDD3B8] py-5 px-4 gap-5">
       {/* Brand */}
       <button
         onClick={onBackToLanding}
@@ -26,9 +22,9 @@ export function Sidebar({
         title="Back to landing"
       >
         <Logo size={28} tone="rust" />
-        <div className="flex-1 text-left">
+        <div className="flex-1 text-left leading-tight">
           <Wordmark />
-          <div className="dep-label text-[9px] -mt-0.5">Internal AI Agent</div>
+          <div className="dep-label text-[9px] mt-0.5">Internal AI Agent</div>
         </div>
         <ArrowLeft className="w-3.5 h-3.5 text-[#8B847A] opacity-0 group-hover:opacity-100 transition-opacity" />
       </button>
@@ -43,21 +39,26 @@ export function Sidebar({
       </button>
 
       {/* Suggestions */}
-      <div className="flex-1 overflow-y-auto -mx-1 px-1">
-        <div className="dep-label px-2 mb-2.5 flex items-center gap-2">
+      <div className="flex-1 overflow-y-auto -mx-1 px-1 min-h-0">
+        <div className="dep-label px-2 mb-3 flex items-center gap-2">
           <Sparkles className="w-3 h-3" />
           Try asking
         </div>
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col gap-2">
           {SUGGESTION_TEXTS.map((q, i) => (
             <li key={i}>
               <button
                 onClick={() => onPickSuggestion(q)}
-                className="group w-full text-left text-[13px] leading-snug text-[#3D372F] hover:text-[#1B1814] hover:bg-[#FAF6E9] rounded-md px-2.5 py-2 transition-colors line-clamp-2"
+                className="group w-full text-left bg-transparent hover:bg-[#FAF6E9] border border-transparent hover:border-[#DDD3B8] rounded-md p-2.5 transition-colors flex gap-2"
                 title={q}
               >
-                <span className="font-mono text-[10px] text-[#C8623F] mr-1.5">·</span>
-                {truncate(q, 84)}
+                <span
+                  aria-hidden
+                  className="flex-shrink-0 mt-1 w-1 h-1 rounded-full bg-[#C8623F]"
+                />
+                <span className="text-[12.5px] leading-[1.5] text-[#3D372F] group-hover:text-[#1B1814] line-clamp-3">
+                  {q}
+                </span>
               </button>
             </li>
           ))}
@@ -65,23 +66,20 @@ export function Sidebar({
 
         {/* Sources */}
         <div className="dep-label px-2 mt-7 mb-2.5">Sources</div>
-        <ul className="flex flex-col gap-0.5 px-1">
-          <SourceRow icon={BookOpen} label="Policy handbook" detail="31 chunks · pgvector" />
-          <SourceRow icon={Database} label="Operations DB" detail="5 tables · Postgres" />
-          <SourceRow icon={MessagesSquare} label="Support data" detail="3 collections · Mongo" />
+        <ul className="flex flex-col gap-0.5">
+          <SourceRow icon={BookOpen} label="Policy handbook" detail="pgvector" />
+          <SourceRow icon={Database} label="Operations DB" detail="Postgres" />
+          <SourceRow icon={MessagesSquare} label="Support data" detail="Mongo" />
         </ul>
       </div>
 
-      {/* Footer: toggle + status */}
-      <div className="border-t border-[#DDD3B8] pt-4 flex flex-col gap-3">
-        <label className="flex items-center justify-between gap-2 text-[12.5px] text-[#3D372F] cursor-pointer px-2">
-          <span>Show reasoning</span>
-          <Toggle checked={showToolCalls} onChange={onToggleToolCalls} />
-        </label>
-        <div className="flex items-center gap-2 px-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#1F3D3A]" style={{ animation: "var(--animate-pulse-soft)" }} />
-          <span className="dep-label">Today · 2026-05-08</span>
-        </div>
+      {/* Footer: status */}
+      <div className="border-t border-[#DDD3B8] pt-3 flex items-center gap-2 px-2">
+        <span
+          className="w-1.5 h-1.5 rounded-full bg-[#1F3D3A] flex-shrink-0"
+          style={{ animation: "var(--animate-pulse-soft)" }}
+        />
+        <span className="dep-label">Today · 2026-05-08 · gpt-4o-mini</span>
       </div>
     </aside>
   );
@@ -98,31 +96,11 @@ function SourceRow({
 }) {
   return (
     <li className="flex items-center gap-2.5 px-2 py-1.5 text-[12.5px]">
-      <Icon className="w-3.5 h-3.5 text-[#1F3D3A]" strokeWidth={1.6} />
-      <span className="text-[#1B1814]">{label}</span>
-      <span className="ml-auto font-mono text-[10px] text-[#8B847A]">{detail}</span>
+      <Icon className="w-3.5 h-3.5 text-[#1F3D3A] flex-shrink-0" strokeWidth={1.6} />
+      <span className="text-[#1B1814] truncate">{label}</span>
+      <span className="ml-auto font-mono text-[10px] text-[#8B847A] flex-shrink-0">
+        {detail}
+      </span>
     </li>
   );
-}
-
-function Toggle({ checked, onChange }: { checked: boolean; onChange: (next: boolean) => void }) {
-  return (
-    <button
-      role="switch"
-      aria-checked={checked}
-      onClick={() => onChange(!checked)}
-      className={`relative w-8 h-[18px] rounded-full transition-colors ${
-        checked ? "bg-[#C8623F]" : "bg-[#C9C0A8]"
-      }`}
-    >
-      <span
-        className="absolute top-[2px] left-[2px] w-[14px] h-[14px] rounded-full bg-white shadow-sm transition-transform"
-        style={{ transform: checked ? "translateX(14px)" : "translateX(0)" }}
-      />
-    </button>
-  );
-}
-
-function truncate(s: string, n: number) {
-  return s.length <= n ? s : s.slice(0, n - 1) + "…";
 }
