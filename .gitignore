@@ -32,7 +32,13 @@ supabase/
 
 # Reference data folder has its own .git history (cloned separately).
 # Read at runtime by ingest.py; not tracked in this repo.
+# Both forms — directory in main, symlink in worktrees.
 agent_builder_nlsql/
+agent_builder_nlsql
+
+# Test artifacts
+.coverage
+htmlcov/
 
 # Worktrees
 .worktrees/
