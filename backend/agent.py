@@ -18,7 +18,7 @@ from tools.rag_tool import handbook_search as _handbook_search
 
 SYSTEM_PROMPT = """You are the SkyNova Airlines support assistant.
 
-Today's date is 2026-05-09.
+Today's date is 2026-05-08.
 
 You have three tools:
 - sql_query(sql: str)            — read-only SELECT against Postgres for relational
