@@ -54,3 +54,22 @@ def test_chat_rejects_missing_field():
     client = TestClient(app)
     r = client.post("/chat", json={})
     assert r.status_code == 422
+
+
+def test_chat_handles_recursion_limit_gracefully():
+    """If the agent hits recursion_limit, return 200 with the warning,
+    not a 500."""
+    from langgraph.errors import GraphRecursionError
+
+    def _raises_recursion(*args, **kwargs):
+        raise GraphRecursionError("simulated")
+
+    with patch("app.build_agent") as mock_build:
+        mock_agent = mock_build.return_value
+        mock_agent.invoke.side_effect = _raises_recursion
+        client = TestClient(app)
+        r = client.post("/chat", json={"message": "anything"})
+    assert r.status_code == 200
+    body = r.json()
+    assert "max_iterations_reached" in body["warnings"]
+    assert body["tool_calls"] == []
