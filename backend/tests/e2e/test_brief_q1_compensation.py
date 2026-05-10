@@ -34,7 +34,9 @@ def test_q1_uses_three_tools_and_cites_section():
     # or whatever the markdown actually contains; just check a digit-dot-digit
     # OR a plain section number reference.
     import re
-    # Match either "3.5", "Section 3", "Per section 3", etc.
-    assert re.search(r"\b\d+(?:\.\d+)?\b", answer), answer
+    # Require an explicit "section <number>" citation. The handbook chunks
+    # are at top-level granularity (e.g. "3. Cancellation, Changes & Refunds")
+    # so a bare digit is acceptable; we just need "section" near it.
+    assert re.search(r"[Ss]ection\s+\d+(?:\.\d+)?", answer), answer
 
     assert body["warnings"] == []
