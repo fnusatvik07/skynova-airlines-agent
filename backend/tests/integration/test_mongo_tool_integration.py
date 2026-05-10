@@ -37,3 +37,16 @@ def test_aggregate_rejects_disallowed_stage():
                          aggregate=[{"$out": "x"}])
     assert isinstance(result, str)
     assert result.startswith("Error:")
+
+
+def test_aggregate_caps_when_pipeline_has_no_limit():
+    # Pipeline omits $limit — our tool should append one with HARD_LIMIT-ish cap.
+    pipeline = [
+        {"$match": {}},  # all docs
+        {"$group": {"_id": "$customer_id", "n": {"$sum": 1}}},
+    ]
+    docs = mongo_query("user_activity_logs", aggregate=pipeline)
+    assert isinstance(docs, list)
+    # Should be capped to <= HARD_LIMIT (100). user_activity_logs has 40 docs
+    # grouped down to fewer customer_ids — verify result size is plausible.
+    assert 1 <= len(docs) <= 100

@@ -1,5 +1,5 @@
 import pytest
-from tools.mongo_tool import _validate_args, _validate_aggregation, ALLOWED_COLLECTIONS
+from tools.mongo_tool import _validate_args, _validate_aggregation, _walk_for_forbidden_keys, ALLOWED_COLLECTIONS
 
 
 def test_collection_whitelist_rejects_unknown():
@@ -36,3 +36,22 @@ def test_aggregate_rejects_lookup():
 def test_aggregate_rejects_out():
     with pytest.raises(ValueError):
         _validate_aggregation([{"$out": "evil_collection"}])
+
+
+def test_aggregate_rejects_accumulator_inside_group():
+    with pytest.raises(ValueError):
+        _validate_aggregation([
+            {"$group": {"_id": "$x", "r": {"$accumulator": {"init": "function(){}"}}}},
+        ])
+
+
+def test_aggregate_rejects_function_inside_project():
+    with pytest.raises(ValueError):
+        _validate_aggregation([
+            {"$project": {"x": {"$function": {"body": "function(){}", "args": [], "lang": "js"}}}},
+        ])
+
+
+def test_filter_with_where_is_rejected():
+    with pytest.raises(ValueError):
+        _walk_for_forbidden_keys({"$where": "this.x === 1"})
