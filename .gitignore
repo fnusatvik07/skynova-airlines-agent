@@ -1,0 +1,43 @@
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# uv
+uv.lock.bak
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local tooling state — not tracked
+.claude/
+excalidraw.log
+test.md
+supabase/
+
+# Reference data folder has its own .git history (cloned separately).
+# Read at runtime by ingest.py; not tracked in this repo.
+agent_builder_nlsql/
+
+# Worktrees
+.worktrees/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
