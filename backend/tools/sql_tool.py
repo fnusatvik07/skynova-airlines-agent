@@ -54,11 +54,24 @@ def sql_query(sql: str) -> list[dict[str, Any]] | str:
         _validate_select_only(sql)
         sql_with_limit = _add_limit_if_missing(sql, s.sql_default_limit)
         with _pool().connection() as conn:
-            with conn.cursor(row_factory=dict_row) as cur:
-                cur.execute(f"SET LOCAL statement_timeout = {s.sql_timeout_ms}")
-                cur.execute(sql_with_limit)
-                rows = cur.fetchall()
+            # Use session-level SET (not SET LOCAL) so the timeout persists across
+            # the cursor.execute boundary, then explicitly reset before returning
+            # the connection to the pool. Parameterise the value (it's already an
+            # int from pydantic, but explicit > implicit).
+            conn.execute(f"SET statement_timeout = {int(s.sql_timeout_ms)}")
+            try:
+                with conn.cursor(row_factory=dict_row) as cur:
+                    cur.execute(sql_with_limit)
+                    rows = cur.fetchall()
                 return rows
+            finally:
+                # If the query was cancelled the connection may be in a failed
+                # transaction; roll back first so the reset execute can succeed.
+                try:
+                    conn.rollback()
+                except Exception:
+                    pass
+                conn.execute("SET statement_timeout = 0")
     except ValueError as exc:
         return f"Error: {exc}"
     except psycopg.Error as exc:
