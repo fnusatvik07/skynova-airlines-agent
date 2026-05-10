@@ -11,7 +11,7 @@ from settings import get_settings
 
 HANDBOOK_PATH = (
     Path(__file__).resolve().parent.parent
-    / "agent_builder_nlsql" / "skynova_handbook.md"
+    / "data" / "skynova_handbook.md"
 )
 
 HEADERS_TO_SPLIT_ON = [

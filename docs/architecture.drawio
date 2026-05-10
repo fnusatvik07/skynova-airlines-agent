@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-05-10T00:00:00.000Z" agent="skynova" version="22.0.0" type="device">
+  <diagram name="SkyNova Architecture" id="skynova-arch">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="title" value="SkyNova Agent · Architecture" style="text;html=1;align=left;fontFamily=Georgia;fontSize=26;fontStyle=4;fontColor=#1B1814" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="500" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="title-rule" style="endArrow=none;html=1;strokeColor=#C8623F;strokeWidth=2" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="100" as="sourcePoint"/>
+            <mxPoint x="160" y="100" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- User -->
+        <mxCell id="user" value="User · Browser&#10;localhost:5173" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#1B1814;strokeColor=none;fontColor=#F4F0E5;fontFamily=Helvetica;fontSize=13;align=center" vertex="1" parent="1">
+          <mxGeometry x="490" y="130" width="220" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- React UI -->
+        <mxCell id="frontend" value="React UI · Vite&#10;Tailwind v4 · Claude palette&#10;Landing · Chat · Tool Trace" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#DDD3B8;strokeWidth=1.5;fontColor=#1B1814;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="440" y="245" width="320" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- FastAPI -->
+        <mxCell id="backend" value="FastAPI · uvicorn&#10;Pydantic models · CORS · JSON logging&#10;/chat  ·  /healthz" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#DDD3B8;strokeWidth=1.5;fontColor=#1B1814;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="420" y="380" width="360" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Agent -->
+        <mxCell id="agent" value="LangChain v1 ReAct Agent&#10;create_agent · gpt-4o-mini · max_iterations 10&#10;System prompt + 3 bound tools" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#C8623F;strokeColor=none;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=13;fontStyle=1;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="380" y="530" width="440" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- OpenAI -->
+        <mxCell id="openai" value="OpenAI API&#10;chat completions&#10;gpt-4o-mini" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FAF6E9;strokeColor=#1F3D3A;strokeWidth=1.5;dashed=1;fontColor=#1F3D3A;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="890" y="540" width="180" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Tool: SQL -->
+        <mxCell id="tool-sql" value="sql_query&#10;read-only · LIMIT 200 · 5s timeout" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FAF6E9;strokeColor=#DDD3B8;strokeWidth=1.5;fontColor=#1B1814;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="80" y="685" width="240" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Tool: Mongo -->
+        <mxCell id="tool-mongo" value="mongo_query&#10;collection + stage whitelist" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FAF6E9;strokeColor=#DDD3B8;strokeWidth=1.5;fontColor=#1B1814;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="480" y="685" width="240" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Tool: RAG -->
+        <mxCell id="tool-rag" value="handbook_search&#10;vector top-k via match_documents()" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FAF6E9;strokeColor=#DDD3B8;strokeWidth=1.5;fontColor=#1B1814;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="880" y="685" width="240" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Store: Postgres -->
+        <mxCell id="store-pg" value="Supabase Postgres&#10;5 tables · 103 rows seeded" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F3D3A;strokeColor=none;fontColor=#FAF6E9;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="80" y="805" width="240" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Store: MongoDB -->
+        <mxCell id="store-mongo" value="MongoDB Atlas&#10;3 collections · 87 docs" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F3D3A;strokeColor=none;fontColor=#FAF6E9;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="480" y="805" width="240" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Store: pgvector -->
+        <mxCell id="store-pgv" value="pgvector · documents&#10;31 chunks · 1536-dim" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1F3D3A;strokeColor=none;fontColor=#FAF6E9;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="880" y="805" width="240" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e-user-fe" style="endArrow=classic;html=1;strokeColor=#1B1814;strokeWidth=1.5" edge="1" parent="1" source="user" target="frontend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-fe-be" value="POST /chat" style="endArrow=classic;html=1;strokeColor=#1B1814;strokeWidth=1.5;fontFamily=Courier New;fontSize=10" edge="1" parent="1" source="frontend" target="backend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-be-agent" value="build_agent()" style="endArrow=classic;html=1;strokeColor=#1B1814;strokeWidth=1.5;fontFamily=Courier New;fontSize=10" edge="1" parent="1" source="backend" target="agent">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-agent-openai" value="LLM" style="endArrow=classic;html=1;strokeColor=#1F3D3A;strokeWidth=1.5;dashed=1;fontFamily=Courier New;fontSize=10;fontColor=#1F3D3A" edge="1" parent="1" source="agent" target="openai">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-agent-sql" style="endArrow=classic;html=1;strokeColor=#1B1814;strokeWidth=1.5" edge="1" parent="1" source="agent" target="tool-sql">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-agent-mongo" style="endArrow=classic;html=1;strokeColor=#1B1814;strokeWidth=1.5" edge="1" parent="1" source="agent" target="tool-mongo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-agent-rag" style="endArrow=classic;html=1;strokeColor=#1B1814;strokeWidth=1.5" edge="1" parent="1" source="agent" target="tool-rag">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-sql-pg" style="endArrow=classic;html=1;strokeColor=#1F3D3A;strokeWidth=1.5" edge="1" parent="1" source="tool-sql" target="store-pg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-mongo-store" style="endArrow=classic;html=1;strokeColor=#1F3D3A;strokeWidth=1.5" edge="1" parent="1" source="tool-mongo" target="store-mongo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-rag-pgv" style="endArrow=classic;html=1;strokeColor=#1F3D3A;strokeWidth=1.5" edge="1" parent="1" source="tool-rag" target="store-pgv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-rag-openai" value="embeddings" style="endArrow=classic;html=1;strokeColor=#1F3D3A;strokeWidth=1.2;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;fontFamily=Courier New;fontSize=10;fontColor=#1F3D3A" edge="1" parent="1" source="tool-rag" target="openai">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
