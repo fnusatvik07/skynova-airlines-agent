@@ -1,6 +1,7 @@
-import os
 import pytest
 from pydantic import ValidationError
+
+from settings import Settings
 
 
 def test_settings_loads_from_env(monkeypatch):
@@ -10,7 +11,6 @@ def test_settings_loads_from_env(monkeypatch):
     monkeypatch.setenv("SUPABASE_DB_URL", "postgresql://x")
     monkeypatch.setenv("SUPABASE_URL", "https://x.supabase.co")
     monkeypatch.setenv("SUPABASE_ANON_KEY", "eyJx")
-    from settings import Settings
     s = Settings()
     assert s.openai_api_key == "sk-test"
     assert s.model_name == "gpt-4o-mini"          # default
@@ -26,6 +26,5 @@ def test_settings_fails_on_missing_required(monkeypatch, tmp_path):
     # Point at a non-existent env file so pydantic-settings can't fall back to
     # the real one at repo root; combined with delenv above, all sources empty.
     missing_env = tmp_path / "missing.env"
-    from settings import Settings
     with pytest.raises(ValidationError):
         Settings(_env_file=str(missing_env))  # type: ignore[call-arg]

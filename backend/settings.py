@@ -1,5 +1,6 @@
 """Application settings, loaded once from .env at the repo root."""
 from __future__ import annotations
+from functools import lru_cache
 from pathlib import Path
 from typing import List
 from pydantic import Field
@@ -30,5 +31,7 @@ class Settings(BaseSettings):
     sql_default_limit: int = 200
 
 
+@lru_cache(maxsize=1)
 def get_settings() -> Settings:
+    """Cached singleton accessor; reused by every backend module."""
     return Settings()
